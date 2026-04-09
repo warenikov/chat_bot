@@ -4,3 +4,10 @@ docs/swagger.yaml
 docs/swagger.json
 docs/docs.go
 *.log
+# IDE
+.idea/
+.vscode/
+# Compiled binaries in project root
+/bot
+/api
+/worker

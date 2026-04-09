@@ -1,0 +1,6 @@
+.env
+bin/
+docs/swagger.yaml
+docs/swagger.json
+docs/docs.go
+*.log

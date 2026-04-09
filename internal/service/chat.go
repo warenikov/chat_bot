@@ -16,8 +16,8 @@ type ChatMessageRequest struct {
 	TenantID     uuid.UUID
 	UserID       uuid.UUID
 	Text         string
-	SystemPrompt string        // tenant system prompt
-	TasteProfile string        // user taste profile
+	SystemPrompt string // tenant system prompt
+	TasteProfile string // user taste profile
 	Settings     domain.TenantSettings
 	LLMProvider  llm.Provider
 }

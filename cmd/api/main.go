@@ -10,7 +10,10 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/warenikov/chat_bot/internal/api"
 	"github.com/warenikov/chat_bot/internal/config"
+	"github.com/warenikov/chat_bot/internal/repository/postgres"
+	"github.com/warenikov/chat_bot/internal/service"
 )
 
 func main() {
@@ -23,8 +26,32 @@ func main() {
 	logger := newLogger(cfg.App.LogLevel)
 	slog.SetDefault(logger)
 
+	ctx := context.Background()
+
+	pool, err := postgres.NewPool(ctx, cfg.Postgres)
+	if err != nil {
+		slog.Error("failed to connect to postgres", "err", err)
+		os.Exit(1)
+	}
+	defer pool.Close()
+
+	// Repositories.
+	tenantRepo := postgres.NewTenantRepository(pool)
+	staffRepo := postgres.NewStaffRepository(pool)
+	productRepo := postgres.NewProductRepository(pool)
+	userRepo := postgres.NewUserRepository(pool)
+	orderRepo := postgres.NewOrderRepository(pool)
+
+	// Services.
+	authSvc := service.NewAuthService(staffRepo, tenantRepo, cfg.JWT)
+	productSvc := service.NewProductService(productRepo)
+	userSvc := service.NewUserService(userRepo)
+
+	router := api.NewRouter(authSvc, productSvc, userSvc, orderRepo, tenantRepo)
+
 	srv := &http.Server{
 		Addr:         fmt.Sprintf("%s:%d", cfg.HTTP.Host, cfg.HTTP.Port),
+		Handler:      router,
 		ReadTimeout:  cfg.HTTP.ReadTimeout,
 		WriteTimeout: cfg.HTTP.WriteTimeout,
 	}
@@ -42,10 +69,10 @@ func main() {
 	<-quit
 
 	slog.Info("shutting down api server")
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	if err := srv.Shutdown(ctx); err != nil {
+	if err := srv.Shutdown(shutdownCtx); err != nil {
 		slog.Error("shutdown error", "err", err)
 	}
 }

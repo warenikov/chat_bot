@@ -12,6 +12,7 @@ import (
 	apimw "github.com/warenikov/chat_bot/internal/api/middleware"
 	"github.com/warenikov/chat_bot/internal/domain"
 	"github.com/warenikov/chat_bot/internal/repository"
+	"github.com/warenikov/chat_bot/internal/scraper"
 	"github.com/warenikov/chat_bot/internal/service"
 )
 
@@ -22,6 +23,7 @@ func NewRouter(
 	userSvc service.UserService,
 	orderRepo repository.OrderRepository,
 	tenantRepo repository.TenantRepository,
+	scraperImporter *scraper.Importer,
 ) http.Handler {
 	r := chi.NewRouter()
 
@@ -37,6 +39,7 @@ func NewRouter(
 	userH := admin.NewUserHandler(userSvc)
 	orderH := admin.NewOrderHandler(orderRepo)
 	tenantH := admin.NewTenantAdminHandler(tenantRepo)
+	scraperH := admin.NewScraperHandler(scraperImporter)
 	saH := superadmin.NewTenantHandler(tenantRepo)
 
 	authenticate := apimw.Authenticate(authSvc)
@@ -84,6 +87,9 @@ func NewRouter(
 				r.Patch("/status", orderH.UpdateStatus)
 			})
 		})
+
+		// Scraper — owner only.
+		r.With(apimw.RequireRole(domain.RoleOwner)).Post("/scraper/run", scraperH.Run)
 	})
 
 	// Superadmin routes.

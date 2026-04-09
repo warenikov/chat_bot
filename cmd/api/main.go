@@ -13,6 +13,7 @@ import (
 	"github.com/warenikov/chat_bot/internal/api"
 	"github.com/warenikov/chat_bot/internal/config"
 	"github.com/warenikov/chat_bot/internal/repository/postgres"
+	"github.com/warenikov/chat_bot/internal/scraper"
 	"github.com/warenikov/chat_bot/internal/service"
 )
 
@@ -47,7 +48,8 @@ func main() {
 	productSvc := service.NewProductService(productRepo)
 	userSvc := service.NewUserService(userRepo)
 
-	router := api.NewRouter(authSvc, productSvc, userSvc, orderRepo, tenantRepo)
+	scraperImporter := scraper.NewImporter(productSvc)
+	router := api.NewRouter(authSvc, productSvc, userSvc, orderRepo, tenantRepo, scraperImporter)
 
 	srv := &http.Server{
 		Addr:         fmt.Sprintf("%s:%d", cfg.HTTP.Host, cfg.HTTP.Port),

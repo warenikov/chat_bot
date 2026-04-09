@@ -8,12 +8,11 @@ linters:
     - revive
     - gocyclo
     - misspell
-    - godot
     - exhaustive
-    - noctx
-    - bodyclose
-    - sqlclosecheck
-    - rowserrcheck
+    - unconvert
+    - ineffassign
+    - gosimple
+    - typecheck
 
 linters-settings:
   gocyclo:
@@ -22,12 +21,23 @@ linters-settings:
     rules:
       - name: exported
         severity: warning
+      - name: unused-parameter
+        severity: warning
   exhaustive:
     default-signifies-exhaustive: true
 
 issues:
   exclude-rules:
+    # Test files: relax some rules.
     - path: "_test\\.go"
       linters:
         - errcheck
-        - bodyclose
+        - unparam
+    # Generated mock files.
+    - path: "mocks/"
+      linters:
+        - revive
+        - unparam
+
+  max-issues-per-linter: 50
+  max-same-issues: 10

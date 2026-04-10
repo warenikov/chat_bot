@@ -11,3 +11,15 @@ type PaginatedResponse[T any] struct {
 	Items []T `json:"items"`
 	Total int `json:"total"`
 }
+
+// UserListResponse is a paginated list of users (used in Swagger docs).
+type UserListResponse struct {
+	Items []UserResponse `json:"items"`
+	Total int            `json:"total"`
+}
+
+// OrderListResponse is a paginated list of orders (used in Swagger docs).
+type OrderListResponse struct {
+	Items []OrderResponse `json:"items"`
+	Total int             `json:"total"`
+}

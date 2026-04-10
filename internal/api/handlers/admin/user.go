@@ -26,7 +26,7 @@ func NewUserHandler(svc service.UserService) *UserHandler {
 // @Produce      json
 // @Param        limit   query  int  false  "Page size"
 // @Param        offset  query  int  false  "Page offset"
-// @Success      200  {object}  dto.PaginatedResponse[dto.UserResponse]
+// @Success      200  {object}  dto.UserListResponse
 // @Security     BearerAuth
 // @Router       /api/v1/admin/users [get]
 func (h *UserHandler) List(w http.ResponseWriter, r *http.Request) {

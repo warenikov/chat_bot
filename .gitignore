@@ -1,8 +1,9 @@
 .env
 bin/
-docs/swagger.yaml
-docs/swagger.json
-docs/docs.go
+# Swagger generated files are committed so they deploy without build step
+# docs/swagger.yaml
+# docs/swagger.json
+# docs/docs.go
 *.log
 # IDE
 .idea/

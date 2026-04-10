@@ -42,7 +42,7 @@ lint-fix:
 # ─── Swagger ───────────────────────────────────────────────────────────────────
 
 swagger:
-	swag init -g cmd/api/main.go -o docs/
+	swag init -g cmd/api/main.go -o docs --parseDependency --parseInternal
 
 # ─── Migrations ────────────────────────────────────────────────────────────────
 

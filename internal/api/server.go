@@ -6,6 +6,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	chimw "github.com/go-chi/chi/v5/middleware"
+	httpSwagger "github.com/swaggo/http-swagger"
 	"github.com/warenikov/chat_bot/internal/api/handlers"
 	"github.com/warenikov/chat_bot/internal/api/handlers/admin"
 	"github.com/warenikov/chat_bot/internal/api/handlers/superadmin"
@@ -43,6 +44,9 @@ func NewRouter(
 	saH := superadmin.NewTenantHandler(tenantRepo)
 
 	authenticate := apimw.Authenticate(authSvc)
+
+	// Swagger UI.
+	r.Get("/swagger/*", httpSwagger.WrapHandler)
 
 	// Public auth routes.
 	r.Route("/api/v1/auth", func(r chi.Router) {

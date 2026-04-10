@@ -28,7 +28,7 @@ func NewOrderHandler(repo repository.OrderRepository) *OrderHandler {
 // @Param        status  query  string  false  "Filter by status"
 // @Param        limit   query  int     false  "Page size"
 // @Param        offset  query  int     false  "Page offset"
-// @Success      200  {object}  dto.PaginatedResponse[dto.OrderResponse]
+// @Success      200  {object}  dto.OrderListResponse
 // @Security     BearerAuth
 // @Router       /api/v1/admin/orders [get]
 func (h *OrderHandler) List(w http.ResponseWriter, r *http.Request) {

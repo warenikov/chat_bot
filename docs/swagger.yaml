@@ -1,0 +1,860 @@
+basePath: /
+definitions:
+  github_com_warenikov_chat_bot_internal_api_dto.CreateProductRequest:
+    properties:
+      attributes:
+        additionalProperties: {}
+        type: object
+      composition:
+        type: string
+      currency:
+        type: string
+      description:
+        type: string
+      external_id:
+        type: string
+      image_url:
+        type: string
+      is_available:
+        type: boolean
+      name:
+        minLength: 1
+        type: string
+      price:
+        type: number
+    required:
+    - currency
+    - name
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.LLMConfigRequest:
+    properties:
+      api_key:
+        type: string
+      base_url:
+        type: string
+      max_tokens:
+        type: integer
+      model:
+        type: string
+      provider:
+        type: string
+      temperature:
+        type: number
+    required:
+    - model
+    - provider
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.OrderItemResponse:
+    properties:
+      id:
+        type: string
+      price:
+        type: number
+      product_id:
+        type: string
+      quantity:
+        type: integer
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.OrderListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.OrderResponse'
+        type: array
+      total:
+        type: integer
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.OrderResponse:
+    properties:
+      created_at:
+        type: string
+      currency:
+        type: string
+      id:
+        type: string
+      items:
+        items:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.OrderItemResponse'
+        type: array
+      status:
+        type: string
+      total_amount:
+        type: number
+      user_id:
+        type: string
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.ProductListResponse:
+    properties:
+      products:
+        items:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ProductResponse'
+        type: array
+      total:
+        type: integer
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.ProductResponse:
+    properties:
+      attributes:
+        additionalProperties: {}
+        type: object
+      composition:
+        type: string
+      currency:
+        type: string
+      description:
+        type: string
+      external_id:
+        type: string
+      id:
+        type: string
+      image_url:
+        type: string
+      is_available:
+        type: boolean
+      name:
+        type: string
+      price:
+        type: number
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.RefreshRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.RegisterOwnerRequest:
+    properties:
+      email:
+        type: string
+      password:
+        minLength: 8
+        type: string
+      shop_name:
+        minLength: 2
+        type: string
+    required:
+    - email
+    - password
+    - shop_name
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.TenantResponse:
+    properties:
+      id:
+        type: string
+      is_active:
+        type: boolean
+      name:
+        type: string
+      slug:
+        type: string
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.TenantSettingsRequest:
+    properties:
+      feedback_every_n:
+        minimum: 0
+        type: integer
+      max_dialog_history:
+        minimum: 1
+        type: integer
+      max_products_context:
+        minimum: 1
+        type: integer
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.TokenPair:
+    properties:
+      access_token:
+        type: string
+      refresh_token:
+        type: string
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.UpdateOrderStatusRequest:
+    properties:
+      status:
+        type: string
+    required:
+    - status
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.UpdateProductRequest:
+    properties:
+      attributes:
+        additionalProperties: {}
+        type: object
+      composition:
+        type: string
+      currency:
+        type: string
+      description:
+        type: string
+      image_url:
+        type: string
+      is_available:
+        type: boolean
+      name:
+        minLength: 1
+        type: string
+      price:
+        type: number
+    required:
+    - currency
+    - name
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.UserListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.UserResponse'
+        type: array
+      total:
+        type: integer
+    type: object
+  github_com_warenikov_chat_bot_internal_api_dto.UserResponse:
+    properties:
+      created_at:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: string
+      interaction_count:
+        type: integer
+      last_feedback_at:
+        type: string
+      last_name:
+        type: string
+      taste_profile:
+        type: string
+      telegram_id:
+        type: integer
+      username:
+        type: string
+    type: object
+  github_com_warenikov_chat_bot_internal_scraper.Config:
+    properties:
+      fields:
+        additionalProperties:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_scraper.FieldMapping'
+        type: object
+      pagination:
+        $ref: '#/definitions/github_com_warenikov_chat_bot_internal_scraper.PaginationConfig'
+      product_selector:
+        description: CSS selector for each product card
+        type: string
+      url:
+        description: entry-point URL
+        type: string
+    type: object
+  github_com_warenikov_chat_bot_internal_scraper.FieldMapping:
+    properties:
+      attr:
+        description: '"text", or an HTML attribute like "src", "href", "data-id"'
+        type: string
+      selector:
+        description: CSS selector (relative to product card)
+        type: string
+      transform:
+        description: 'optional: "price" (strip non-numeric, parse decimal)'
+        type: string
+    type: object
+  github_com_warenikov_chat_bot_internal_scraper.ImportResult:
+    properties:
+      errors:
+        items:
+          type: string
+        type: array
+      imported:
+        type: integer
+      updated:
+        type: integer
+    type: object
+  github_com_warenikov_chat_bot_internal_scraper.PaginationConfig:
+    properties:
+      max_pages:
+        description: safety limit; 0 = unlimited
+        type: integer
+      param:
+        description: URL query param name (for offset_param)
+        type: string
+      selector:
+        description: CSS selector for "next page" link (for next_button)
+        type: string
+      step:
+        description: increment per page (for offset_param)
+        type: integer
+      type:
+        description: '"next_button", "offset_param", "none"'
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@shopai.app
+    name: ShopAI Support
+  description: Multitenant AI-powered product recommendation assistant for small businesses.
+  termsOfService: http://swagger.io/terms/
+  title: ShopAI API
+  version: "1.0"
+paths:
+  /api/v1/admin/orders:
+    get:
+      parameters:
+      - description: Filter by status
+        in: query
+        name: status
+        type: string
+      - description: Page size
+        in: query
+        name: limit
+        type: integer
+      - description: Page offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.OrderListResponse'
+      security:
+      - BearerAuth: []
+      summary: List orders
+      tags:
+      - admin/orders
+  /api/v1/admin/orders/{id}:
+    get:
+      parameters:
+      - description: Order UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.OrderResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get order
+      tags:
+      - admin/orders
+  /api/v1/admin/orders/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Order UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: New status
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.UpdateOrderStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.OrderResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update order status
+      tags:
+      - admin/orders
+  /api/v1/admin/products:
+    get:
+      parameters:
+      - description: Page size (default 20)
+        in: query
+        name: limit
+        type: integer
+      - description: Page offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ProductListResponse'
+      security:
+      - BearerAuth: []
+      summary: List products
+      tags:
+      - admin/products
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Product payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create product
+      tags:
+      - admin/products
+  /api/v1/admin/products/{id}:
+    delete:
+      parameters:
+      - description: Product UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete product
+      tags:
+      - admin/products
+    get:
+      parameters:
+      - description: Product UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ProductResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get product
+      tags:
+      - admin/products
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Product UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.UpdateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update product
+      tags:
+      - admin/products
+  /api/v1/admin/scraper/run:
+    post:
+      consumes:
+      - application/json
+      description: Trigger a one-off product catalog scrape for the authenticated
+        tenant
+      parameters:
+      - description: Scraper configuration
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_scraper.Config'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_scraper.ImportResult'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Run scraper
+      tags:
+      - admin/scraper
+  /api/v1/admin/tenant:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.TenantResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get tenant info
+      tags:
+      - admin/tenant
+  /api/v1/admin/tenant/llm-config:
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: LLM config payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.LLMConfigRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update LLM configuration
+      tags:
+      - admin/tenant
+  /api/v1/admin/tenant/settings:
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Settings payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.TenantSettingsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.TenantSettingsRequest'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update tenant settings
+      tags:
+      - admin/tenant
+  /api/v1/admin/users:
+    get:
+      parameters:
+      - description: Page size
+        in: query
+        name: limit
+        type: integer
+      - description: Page offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.UserListResponse'
+      security:
+      - BearerAuth: []
+      summary: List users
+      tags:
+      - admin/users
+  /api/v1/admin/users/{id}/taste-profile:
+    delete:
+      description: Clears the AI-generated taste profile for a user (owner only)
+      parameters:
+      - description: User UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete user taste profile
+      tags:
+      - admin/users
+  /api/v1/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate with email and password
+      parameters:
+      - description: Login credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.TokenPair'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      summary: Login
+      tags:
+      - auth
+  /api/v1/auth/me:
+    get:
+      description: Returns the authenticated staff user's identity
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Current user
+      tags:
+      - auth
+  /api/v1/auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Exchange refresh token for a new token pair
+      parameters:
+      - description: Refresh token
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.RefreshRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.TokenPair'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      summary: Refresh token
+      tags:
+      - auth
+  /api/v1/auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Register a new shop owner and create a tenant
+      parameters:
+      - description: Registration payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.RegisterOwnerRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.TokenPair'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_warenikov_chat_bot_internal_api_dto.ErrorResponse'
+      summary: Register owner
+      tags:
+      - auth
+  /api/v1/superadmin/tenants:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+      security:
+      - BearerAuth: []
+      summary: List all tenants
+      tags:
+      - superadmin/tenants
+  /api/v1/superadmin/tenants/{id}:
+    get:
+      parameters:
+      - description: Tenant UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get tenant
+      tags:
+      - superadmin/tenants
+  /api/v1/superadmin/tenants/{id}/activate:
+    patch:
+      parameters:
+      - description: Tenant UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Activate tenant
+      tags:
+      - superadmin/tenants
+  /api/v1/superadmin/tenants/{id}/deactivate:
+    patch:
+      parameters:
+      - description: Tenant UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Deactivate tenant
+      tags:
+      - superadmin/tenants
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer " followed by your JWT access token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

@@ -26,7 +26,7 @@ func NewScraperHandler(importer *scraper.Importer) *ScraperHandler {
 // @Produce      json
 // @Param        body  body  scraper.Config  true  "Scraper configuration"
 // @Success      200   {object}  scraper.ImportResult
-// @Failure      400   {object}  dto.ErrorResponse
+// @Failure      400   {object}  map[string]string
 // @Security     BearerAuth
 // @Router       /api/v1/admin/scraper/run [post]
 func (h *ScraperHandler) Run(w http.ResponseWriter, r *http.Request) {
